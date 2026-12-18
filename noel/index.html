@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030c23">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="今晚的星星都落在了这棵树上，还有一封信，只写给你。">
+<meta name="robots" content="noindex,nofollow">
+<title>圣诞快乐 · 一封写给你的冬日情书</title>
+<link rel="icon" href="star.svg" type="image/svg+xml">
+<link rel="preload" href="christmas.woff" as="font" type="font/woff" crossorigin>
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+<main id="scene">
+  <picture id="lake">
+    <source media="(max-aspect-ratio: 4/5)" srcset="tall.webp">
+    <img alt="" src="wide.webp" decoding="async" fetchpriority="high" draggable="false">
+  </picture>
+  <div id="tone"></div>
+  <canvas id="world" aria-hidden="true"></canvas>
+  <header id="greeting">
+    <h1 lang="en">Merry Christmas</h1>
+    <p>把今夜的星光，都送给你</p>
+  </header>
+  <button id="spark" aria-label="点亮圣诞树，放飞双鱼"></button>
+  <div class="controls">
+    <button type="button" id="music" class="round" aria-label="播放音乐" aria-pressed="false" title="播放音乐">
+      <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M9 17V6.5L19 4v10.5M9 9.7l10-2.5"/><ellipse cx="6.4" cy="17.5" rx="2.6" ry="2" transform="rotate(-19 6.4 17.5)"/><ellipse cx="16.4" cy="15" rx="2.6" ry="2" transform="rotate(-19 16.4 15)"/><path class="mute" d="m4 4 16 16"/></svg>
+    </button>
+    <button type="button" class="round" id="expand" aria-label="全屏欣赏" aria-pressed="false" title="全屏欣赏">
+      <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path id="corners" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
+    </button>
+  </div>
+  <footer>
+    <button type="button" id="open" aria-haspopup="dialog">
+      <svg viewBox="0 0 30 24" width="25" height="22" aria-hidden="true">
+        <rect x="2" y="3.5" width="26" height="17" rx="2.5"/><path d="m3 5 12 9L27 5M3 19l9-7m15 7-9-7"/><path fill="#ffc586" stroke="none" d="M15 16.3c-1.7-1.3-5.1-3.5-4.8-5.8.2-2.3 3.4-2.9 4.8-.7 1.4-2.2 4.6-1.6 4.8.7.3 2.3-3.1 4.5-4.8 5.8"/>
+      </svg>拆开这封信
+    </button>
+  </footer>
+  <div id="toast" aria-live="polite"></div>
+  <div id="paper" role="dialog" aria-label="一封圣诞情书" aria-modal="true" hidden>
+    <article>
+      <button aria-label="收起这封信" class="close" id="close"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      <div class="stamp" aria-hidden="true">
+      <svg viewBox="0 0 97 64" width="97" height="64"><g transform="translate(65 31) rotate(12)" stroke-width="1.2"><circle r="24"/><circle r="20" stroke-dasharray="1 3"/><path d="M0 -13v26m-8-19 8-6 8 6m-19 7L0-8l11 9m-24 8L0-2l13 11m-20-1L0 4l7 4" stroke-width="1.6"/></g><path d="M3 25q12-5 27 1t24 1M3 32q12-5 27 1t24 1M3 39q12-5 27 1t24 1"/></svg></div>
+      <h2>亲爱的你，</h2>
+      <p>我拍过很多场雪。<br>最喜欢的那张，有一点糊。</p>
+      <p>因为按下快门的那一秒，<br>你把手伸进了我的口袋。</p>
+      <p>今年的圣诞愿望很小。<br>下一场雪，我想把相机留在家里，<br>腾出两只手，抱你。</p>
+      <div class="sign" lang="en">Merry Christmas</div>
+      <button id="together">一起看雪 <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 20C2 13-1 7 5 4c3-1.5 6 1 7 3 1-2 4-4.5 7-3 6 3 3 9-7 16Z"/></svg></button>
+    </article>
+  </div>
+  <audio id="song" loop preload="none" playsinline webkit-playsinline src="wish.m4a"></audio>
+</main>
+<script src="winter.js" defer></script>
+</body>
+</html>
